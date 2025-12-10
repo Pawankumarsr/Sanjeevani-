@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjeevani - Telemedicine for Rural India</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .app-container {
+            max-width: 420px;
+            height: 100vh;
+            margin: auto;
+            background-color: #f0f4f8;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px_6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .screen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            overflow-y: auto;
+            background-color: white;
+        }
+        .screen.active {
+            display: flex;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .chat-bubble-user {
+            background-color: #dcfce7; /* Green 100 */
+            align-self: flex-end;
+        }
+        .chat-bubble-ai {
+            background-color: #e0f2fe; /* Sky 100 */
+            align-self: flex-start;
+        }
+        /* Voice Assistant Pulse */
+        .pulse {
+            animation: pulse-animation 2s infinite;
+        }
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.7); }
+            100% { box-shadow: 0 0 0 20px rgba(20, 184, 166, 0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 2px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="bg-gray-200 flex items-center justify-center min-h-screen">
+
+    <div class="app-container">
+
+        <!-- Splash Screen -->
+        <div id="splash-screen" class="screen active flex-col items-center justify-center bg-teal-600 text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart-pulse"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.7-1 2.1 4.3 2.1-4.3.7 1h6.28"/></svg>
+            <h1 class="text-3xl font-bold mt-4" data-key="appName">Sanjeevani</h1>
+            <p class="text-lg mt-1" data-key="appTagline">Healthcare for Rural India</p>
+        </div>
+        
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen p-8 justify-center">
+            <div class="text-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check mx-auto text-teal-600"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                <h2 class="text-2xl font-bold mt-4" data-key="loginTitle">Welcome to Sanjeevani</h2>
+                <p class="text-gray-500 mt-2" data-key="loginSubtitle">Enter your mobile number to continue.</p>
+                <div class="mt-8">
+                    <input type="tel" id="mobile-number" class="w-full px-4 py-3 border border-gray-300 rounded-lg text-lg text-center" placeholder="Mobile Number">
+                    <button id="login-btn" class="w-full bg-teal-600 text-white py-3 mt-4 rounded-lg font-semibold text-lg hover:bg-teal-700 transition" data-key="continue">Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Dashboard -->
+        <div id="home-screen" class="screen flex-col">
+            <header class="bg-teal-600 p-4 text-white flex justify-between items-center shadow-md">
+                <button id="patient-info-btn-home" class="p-2 rounded-full hover:bg-teal-700 transition">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-circle-2"><path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="12" r="10"/></svg>
+                </button>
+                <div class="text-center">
+                    <h1 class="text-xl font-bold" data-key="welcome">Welcome Back!</h1>
+                    <p class="text-sm opacity-90" data-key="dashboardTitle">Your Health Dashboard</p>
+                </div>
+                <button id="language-btn-home" class="p-2 rounded-full hover:bg-teal-700 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+                </button>
+            </header>
+            <main class="flex-1 p-4 grid grid-cols-2 gap-4">
+                <button class="dashboard-item bg-white p-4 rounded-xl shadow-sm flex flex-col items-center justify-center text-center hover:bg-gray-50 transition" onclick="navigateTo('video-call-screen')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-video text-red-500"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>
+                    <span class="mt-2 font-semibold text-gray-700" data-key="videoCall">Video Call Doctor</span>
+                </button>
+                <button class="dashboard-item bg-white p-4 rounded-xl shadow-sm flex flex-col items-center justify-center text-center hover:bg-gray-50 transition" onclick="navigateTo('appointments-screen')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days text-blue-500"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+                    <span class="mt-2 font-semibold text-gray-700" data-key="appointments">Appointments</span>
+                </button>
+                <button class="dashboard-item bg-white p-4 rounded-xl shadow-sm flex flex-col items-center justify-center text-center hover:bg-gray-50 transition" onclick="openMaps()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hospital text-green-500"><path d="M12 6v4"/><path d="M14 14h-4"/><path d="M14 18h-4"/><path d="M14 10h-4"/><path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/></svg>
+                    <span class="mt-2 font-semibold text-gray-700" data-key="nearbyHospitals">Nearby Hospitals</span>
+                </button>
+                 <button class="dashboard-item bg-white p-4 rounded-xl shadow-sm flex flex-col items-center justify-center text-center hover:bg-gray-50 transition" onclick="navigateTo('pharmacy-screen')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pilcrow-square text-indigo-500"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 12H9.5a2.5 2.5 0 0 1 0-5H12V7h-2.5a4.5 4.5 0 1 0 0 9H12v-2Z"/><path d="M12 7v10"/></svg>
+                    <span class="mt-2 font-semibold text-gray-700" data-key="pharmacy">Local Pharmacy</span>
+                </button>
+                <button class="dashboard-item bg-white p-4 rounded-xl shadow-sm flex flex-col items-center justify-center text-center hover:bg-gray-50 transition" onclick="navigateTo('records-screen')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-yellow-500"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+                    <span class="mt-2 font-semibold text-gray-700" data-key="healthRecords">Health Records</span>
+                </button>
+
+                <!-- AI Assistant Group -->
+                <div class="bg-white p-4 rounded-xl shadow-sm flex flex-col items-center justify-center text-center">
+                    <div class="flex items-center justify-center space-x-4">
+                        <button class="flex-1 flex flex-col items-center hover:bg-gray-100 p-2 rounded-lg" onclick="navigateTo('ai-assistant-screen')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bot text-cyan-500"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                             <span class="text-xs mt-1 font-semibold text-gray-700" data-key="aiChat">AI Chat</span>
+                        </button>
+                         <div class="h-12 w-px bg-gray-200"></div>
+                        <button class="flex-1 flex flex-col items-center hover:bg-gray-100 p-2 rounded-lg" onclick="navigateTo('ai-voice-screen')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mic text-purple-500"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                            <span class="text-xs mt-1 font-semibold text-gray-700" data-key="aiVoice">AI Voice</span>
+                        </button>
+                    </div>
+                    <span class="mt-2 font-semibold text-gray-700" data-key="aiAssistant">AI Assistant</span>
+                </div>
+
+                <button class="dashboard-item col-span-2 bg-red-100 p-4 rounded-xl shadow-sm flex items-center justify-center text-center hover:bg-red-200 transition" onclick="navigateTo('emergency-screen')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-siren text-red-600"><path d="M12 2c-4.42 0-8 3.58-8 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8"/><path d="m9 9 6 6"/><path d="m15 9-6 6"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4 12H2"/><path d="M22 12h-2"/><path d="m4.93 4.93.7.7"/><path d="m18.37 18.37.7.7"/><path d="m4.93 19.07-.7.7"/><path d="m18.37 5.63-.7.7"/></svg>
+                    <span class="ml-3 font-bold text-lg text-red-700" data-key="emergency">Emergency</span>
+                </button>
+            </main>
+        </div>
+
+        <!-- Common Header for sub-pages -->
+        <header class="sub-page-header hidden bg-teal-600 p-4 text-white flex items-center shadow-md">
+            <button class="back-btn p-2 rounded-full -ml-2 mr-2 hover:bg-teal-700 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            </button>
+            <h2 class="text-xl font-bold header-title"></h2>
+        </header>
+
+        <!-- Video Call Screen -->
+        <div id="video-call-screen" class="screen">
+            <!-- Header inserted here by JS -->
+            <main class="flex-1 flex flex-col bg-gray-900 text-white relative">
+                <div class="flex-1 bg-gray-800 rounded-lg m-2 flex items-center justify-center">
+                     <img src="https://placehold.co/400x600/334155/E2E8F0?text=Doctor's+Video" alt="Doctor's Video" class="object-cover h-full w-full rounded-lg">
+                </div>
+                <div class="absolute top-4 right-4 w-24 h-32 bg-gray-700 rounded-lg border-2 border-white">
+                     <img src="https://placehold.co/100x150/475569/E2E8F0?text=You" alt="Your Video" class="object-cover h-full w-full rounded-lg">
+                </div>
+                <div class="p-4 bg-gray-900 flex justify-around items-center">
+                    <button class="p-4 bg-gray-700 rounded-full hover:bg-gray-600 transition"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mic-off"><line x1="16" x2="16" y1="9" y2="9"/><line x1="8" x2="8" y1="9" y2="9"/><line x1="12" x2="12" y1="13" y2="13"/><line x1="1" x2="23" y1="1" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/></svg></button>
+                    <button class="p-4 bg-gray-700 rounded-full hover:bg-gray-600 transition"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-video-off"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"/><line x1="1" x2="23" y1="1" y2="23"/></svg></button>
+                    <button class="p-4 bg-red-600 rounded-full hover:bg-red-700 transition back-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone-off"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7 2 2 0 0 1 1.72 2.02v3.44a2 2 0 0 1-2.03 2.03 18.38 18.38 0 0 1-18.38-18.38A2 2 0 0 1 3.62 2h3.44a2 2 0 0 1 2.02 1.72 12.8 12.8 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="22" x2="2" y1="2" y2="22"/></svg></button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Health Records Screen -->
+        <div id="records-screen" class="screen">
+            <!-- Header inserted here by JS -->
+            <main class="flex-1 p-4">
+                <button class="w-full flex items-center justify-center py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-700 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-upload mr-2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                    <span data-key="uploadRecord">Upload New Record</span>
+                </button>
+                <div id="records-list" class="mt-6 space-y-3">
+                    <div class="bg-gray-100 p-4 rounded-lg flex items-center justify-between">
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-teal-600 mr-3"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+                            <div>
+                                <p class="font-semibold">Blood Test Report.pdf</p>
+                                <p class="text-sm text-gray-500">Uploaded: 12 Sep 2025</p>
+                            </div>
+                        </div>
+                        <button class="p-2 text-gray-500 hover:text-gray-800"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
+                    </div>
+                     <div class="bg-gray-100 p-4 rounded-lg flex items-center justify-between">
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-image text-teal-600 mr-3"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><circle cx="10" cy="13" r="2"/><path d="m20 17-1.09-1.09a2 2 0 0 0-2.82 0L10 22"/></svg>
+                            <div>
+                                <p class="font-semibold">X-Ray Image.jpg</p>
+                                <p class="text-sm text-gray-500">Uploaded: 10 Sep 2025</p>
+                            </div>
+                        </div>
+                        <button class="p-2 text-gray-500 hover:text-gray-800"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Emergency Screen -->
+        <div id="emergency-screen" class="screen">
+            <!-- Header inserted here by JS -->
+            <main class="flex-1 p-6 flex flex-col items-center justify-center text-center">
+                 <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-siren text-red-500"><path d="M12 2c-4.42 0-8 3.58-8 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8"/><path d="m9 9 6 6"/><path d="m15 9-6 6"/><path d="M12 2v4"/><path d=
